@@ -1,11 +1,36 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're invited to Heck Yes</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<title>Heck Yes</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body><main>
 <span class="mark">heck yes</span>
+<div id="invite">
 <h1>A friend invited you.</h1>
 <p class="muted">Open this link on an iPhone with Heck Yes installed to accept. Heck Yes is in testing now and coming soon to the App Store.</p>
+</div>
+<div id="crew" hidden>
+<h1>Someone wants you in.</h1>
+<p>Their join code:</p>
+<p class="code" id="code"></p>
+<p class="muted">Open this link on an iPhone with Heck Yes and it joins you to the same goal. Or open Heck Yes, tap <b>+</b>, then <b>I have a code</b> and type it in. Heck Yes is in testing now and coming soon to the App Store.</p>
+</div>
+<div id="lost" hidden>
+<h1>Nothing here.</h1>
+<p class="muted">This page doesn't exist. <a href="/">Back home</a>.</p>
+</div>
 <footer class="muted"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></footer>
-</main></body></html>
+</main>
+<script>
+  // GitHub Pages serves this page for any path it doesn't have: /j/<code> and /i/<code> land here
+  var parts = location.pathname.split('/').filter(Boolean);
+  if (parts[0] === 'j' && parts[1]) {
+    document.getElementById('invite').hidden = true;
+    document.getElementById('crew').hidden = false;
+    document.getElementById('code').textContent = decodeURIComponent(parts[1]).toLowerCase().replace(/[^a-z0-9-]/g, '');
+  } else if (parts[0] !== 'i') {
+    document.getElementById('invite').hidden = true;
+    document.getElementById('lost').hidden = false;
+  }
+</script>
+</body></html>

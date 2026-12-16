@@ -13,3 +13,5 @@ a { color: var(--ink); text-decoration-thickness: 1.5px; }
 footer { margin-top: 48px; font-size: 14px; }
 footer a { margin-right: 16px; }
 .appicon { display:block; width:112px; height:112px; border-radius:25px; margin-bottom:24px; box-shadow: 0 1px 0 rgba(43,42,40,.15); }
+
+.code { font: 700 28px ui-monospace, Menlo, monospace; letter-spacing: .02em; background: #2b2a28; color: #fbf8f1; display: inline-block; padding: 8px 16px; border-radius: 999px; }
