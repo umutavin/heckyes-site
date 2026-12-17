@@ -1,13 +1,61 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heck Yes: habits that stick, solo or together</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heck Yes: habits that stick, solo or together</title>
+<meta name="description" content="Say what you're gonna do, tap done when you did it, and race your friends to the flag. Heck Yes is a habit app for iPhone with a little buddy for every goal.">
+<meta property="og:title" content="Heck Yes: habits that stick, solo or together">
+<meta property="og:description" content="Say what you're gonna do, tap done when you did it, and race your friends to the flag.">
+<meta property="og:image" content="https://heckyes.app/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="module" crossorigin src="/demo/app.js"></script>
+  <link rel="stylesheet" crossorigin href="/demo/app.css">
 </head>
-<body><main>
-<img class="appicon" src="/icon-512.png" width="112" height="112" alt="The Heck Yes app icon: two buddies high-fiving">
-<span class="mark">heck yes</span>
-<h1>Habits that stick, solo or together.</h1>
-<p class="muted">Pick a goal, check in each day, and watch your buddy cheer you on. Join a challenge, race friends in a group, or go it alone.</p>
-<div class="card"><p><strong>Coming soon to the App Store.</strong> Heck Yes is in testing now.</p></div>
-<footer class="muted"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></footer>
-</main></body></html>
+<body>
+<main class="home">
+  <header class="top">
+    <img src="/icon-512.png" width="40" height="40" alt="">
+    <span class="wordmark">heck yes</span>
+    <a class="btn small" href="https://testflight.apple.com/join/grG8wU8r">Get the beta</a>
+  </header>
+
+  <section class="hero">
+    <div class="copy">
+      <h1>Habits that stick, solo or together.</h1>
+      <p class="lede">Say what you're gonna do. Tap done when you did it. A little buddy keeps score, and your friends can race you to the flag.</p>
+      <a class="btn" href="https://testflight.apple.com/join/grG8wU8r">Try the beta on TestFlight</a>
+      <p class="fine">For iPhone, iOS 17 or later. Coming soon to the App Store.</p>
+    </div>
+    <div class="demo" data-demo="done" role="img" aria-label="The Today screen: a tap on Done logs a gym visit, the streak grows and the buddy cheers."></div>
+  </section>
+
+  <section class="feature">
+    <div class="demo" data-demo="gonna" role="img" aria-label="A notebook page titled you're gonna, where goals are written down one line at a time."></div>
+    <div class="copy">
+      <p class="hand">any goal fits</p>
+      <h2>A habit, a show to finish, a one-time dare.</h2>
+      <p>Pick a shape and write it down like a line in a notebook. Every goal gets its own buddy, and each one keeps count its own way: days in a row, episodes left, or just done.</p>
+    </div>
+  </section>
+
+  <section class="feature flip">
+    <div class="copy">
+      <p class="hand">friends make it stick</p>
+      <h2>See what a friend is up to, and say me too.</h2>
+      <p>One tap puts you in the same race. Cheer them on, give them a poke when they go quiet, and see who gets to the flag first.</p>
+    </div>
+    <div class="demo" data-demo="crew" role="img" aria-label="A friend's page: tapping me too on Couch to 5K adds your buddy to the race."></div>
+  </section>
+
+  <section class="closing">
+    <div class="buddies" data-buddies aria-hidden="true"></div>
+    <h2>Say heck yes to something.</h2>
+    <a class="btn" href="https://testflight.apple.com/join/grG8wU8r">Try the beta on TestFlight</a>
+  </section>
+
+  <footer><a href="/privacy/">Privacy</a><a href="/support/">Support</a><span>Made with crayons.</span></footer>
+</main>
+</body>
+</html>
