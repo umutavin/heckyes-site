@@ -1,11 +1,59 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're invited to Heck Yes</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<title>You're invited to Heck Yes</title>
+<meta property="og:title" content="You're invited to Heck Yes">
+<meta property="og:description" content="Habits that stick, solo or together.">
+<meta property="og:image" content="https://heckyes.app/icon-512.png">
+<link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body><main>
-<span class="mark">heck yes</span>
-<h1>A friend invited you.</h1>
-<p class="muted">Open this link on an iPhone with Heck Yes installed to accept. Heck Yes is in testing now and coming soon to the App Store.</p>
-<footer class="muted"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></footer>
-</main></body></html>
+<img class="appicon" src="/icon-512.png" width="112" height="112" alt="">
+<div id="invite">
+<h1 data-t="title">A friend invited you to Heck Yes.</h1>
+<p data-t="what">Keep your habits together: see each other's days, cheer, and poke when someone goes quiet.</p>
+<p><a class="button" href="https://apps.apple.com/app/id6847855652" data-t="get">Get it on the App Store</a></p>
+<div class="card" id="has" hidden>
+<p data-t="next">Once it's installed, come back to this page and open the invite.</p>
+<p><a class="button second" id="open" href="/" data-t="open">Open the invite</a></p>
+<p class="muted"><span data-t="code">Invite code:</span> <strong id="code"></strong></p>
+</div>
+<p class="muted" data-t="needs">For iPhone, iOS 17 or later.</p>
+</div>
+<div id="lost" hidden>
+<h1 data-t="lost">Nothing here.</h1>
+<p class="muted"><a href="/" data-t="back">Back home</a></p>
+</div>
+<footer class="muted"><a href="/" data-t="home">Home</a><a href="/privacy/" data-t="privacy">Privacy</a><a href="/support/" data-t="support">Support</a></footer>
+</main>
+<script>
+  // GitHub Pages serves this page for any path it doesn't have: /j/<code> and /i/<code> land here.
+  // i/index.html is a copy of this file, for /i/ without a code.
+  var TR = {
+    title: 'Arkadaşın seni Heck Yes’e çağırıyor.',
+    joinTitle: 'Arkadaşın seni planına çağırıyor.',
+    what: 'Alışkanlıklarınızı birlikte sürdürün: birbirinizin gününü görün, alkışlayın, sesi çıkmayanı dürtün.',
+    get: 'App Store’dan indir',
+    next: 'Yükledikten sonra bu sayfaya dön ve daveti aç.',
+    open: 'Daveti aç', code: 'Davet kodu:', needs: 'iPhone için, iOS 17 ve üstü.',
+    lost: 'Burada bir şey yok.', back: 'Ana sayfaya dön',
+    home: 'Ana sayfa', privacy: 'Gizlilik', support: 'Destek'
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var tr = /^tr/i.test(navigator.language || '');
+  var parts = location.pathname.split('/').filter(Boolean), kind = parts[0], code = '';
+  try { code = decodeURIComponent(parts[1] || '').replace(/[^A-Za-z0-9_-]/g, ''); } catch (e) {}
+  if (kind === 'j') code = code.toLowerCase();
+  if (tr) {
+    document.documentElement.lang = 'tr';
+    document.title = 'Heck Yes’e davetlisin';
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = TR[e.dataset.t]; });
+  }
+  if (kind !== 'i' && kind !== 'j') {
+    $('invite').hidden = true; $('lost').hidden = false; document.title = 'Heck Yes';
+  } else {
+    if (kind === 'j') document.querySelector('[data-t=title]').textContent = tr ? TR.joinTitle : 'A friend wants you in on their plan.';
+    if (code) { $('has').hidden = false; $('code').textContent = code; $('open').href = 'heckyes://' + kind + '/' + code; }
+  }
+</script>
+</body></html>
